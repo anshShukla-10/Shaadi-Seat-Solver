@@ -5,26 +5,28 @@ interface DraughtDoorProps {
 }
 
 const DOOR_GRID = [
-  "IIIIIIIIIIII",
-  "IRRRR..RRRRI",
-  "IRRR....RRRI",
-  "IRR..CC..RRI",
-  "IR..CCCC..RI",
-  "IR...CC...RI",
-  "IR........RI",
-  "IGG......GGI",
-  "I..........I",
-  "ISSSSSSSSSSI",
-  "ICCCCCCCCCCI",
-  "IIIIIIIIIIII",
+  "OOOOOOOOOOOO",
+  "OSSSSSSSSSSO",
+  "OSRRRRRRRRS0",
+  "OSRR..CC..SO",
+  "OSR..CCCC.SO",
+  "OSR...CC..SO",
+  "OS........SO",
+  "OGG......GGO",
+  "O..........O",
+  "OAAAAAAAAAAO",
+  "OCCCCCCCCCCO",
+  "OOOOOOOOOOOO",
 ];
 
 const DOOR_PALETTE: Record<string, string> = {
-  I: "#5fd0ff",
-  R: "#a3284a",
-  G: "#f4c95d",
-  C: "#9fe8ff",
-  S: "#e9fbff",
+  O: "#241a26",
+  S: "#dec08d",
+  0: "#241a26",
+  R: "#d42d49",
+  G: "#f5c852",
+  C: "#92ebf2",
+  A: "#59c5bd",
 };
 
 export default function DraughtDoor({ side }: DraughtDoorProps) {

@@ -7,6 +7,7 @@ interface Flake {
   duration: number;
   drift: number;
   opacity: number;
+  kind: "snow" | "petal";
 }
 
 function buildFlakes(count: number): Flake[] {
@@ -16,17 +17,18 @@ function buildFlakes(count: number): Flake[] {
     return seed / 4294967296;
   };
 
-  return Array.from({ length: count }, () => ({
+  return Array.from({ length: count }, (_, idx) => ({
     left: Math.round(next() * 100),
-    size: 2 + Math.round(next() * 3),
+    size: 3 + Math.round(next() * 2),
     delay: Math.round(next() * 18),
-    duration: 11 + Math.round(next() * 12),
+    duration: 12 + Math.round(next() * 12),
     drift: Math.round(next() * 60) - 30,
-    opacity: 0.25 + next() * 0.55,
+    opacity: 0.35 + next() * 0.45,
+    kind: idx % 3 === 0 ? "petal" : "snow",
   }));
 }
 
-const FLAKES = buildFlakes(38);
+const FLAKES = buildFlakes(32);
 
 export default function SnowLayer() {
   return (
@@ -34,7 +36,7 @@ export default function SnowLayer() {
       {FLAKES.map((flake, index) => (
         <span
           key={index}
-          className="snow-layer__flake"
+          className={`snow-layer__flake snow-layer__flake--${flake.kind}`}
           style={
             {
               left: `${flake.left}%`,

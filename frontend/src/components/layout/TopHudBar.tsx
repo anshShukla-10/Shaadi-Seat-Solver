@@ -14,22 +14,26 @@ interface TopHudBarProps {
   onOpenBackendTab: () => void;
 }
 
+// Mini pixel rose-arch mandap crest matching public/inspo
 const CREST_GRID = [
-  "....GGGG....",
-  "...GYYYYG...",
-  "..GRRRRRRG..",
-  ".GRGYYYYGRG.",
-  ".GRRYYYYRRG.",
-  "..GGGGGGGG..",
-  "..GBBBBBBG..",
-  "...BBBBBB...",
+  "....ORRO....",
+  "...ORPRRO...",
+  "..OLSSSSLO..",
+  "..OSGGGGSO..",
+  "..OSR..GSO..",
+  "..OSSSSSSO..",
+  ".ODDDDDDDDO.",
+  "............",
 ];
 
 const CREST_PALETTE: Record<string, string> = {
-  G: "#f4c95d",
-  Y: "#fff3b0",
-  R: "#d94f70",
-  B: "#8f5129",
+  O: "#241a26",
+  R: "#d42d49",
+  P: "#ff6b86",
+  L: "#5c9542",
+  S: "#edd19b",
+  D: "#b59467",
+  G: "#f5c852",
 };
 
 export default function TopHudBar({
@@ -42,15 +46,16 @@ export default function TopHudBar({
   onOpenBackendTab,
 }: TopHudBarProps) {
   const hardCount = result?.stats.hardConflictCount ?? 0;
-  const isReady = Boolean(result) && hardCount === 0;
+  const unseatedCount = result?.plan.unseated?.length ?? 0;
+  const isReady = Boolean(result) && hardCount === 0 && unseatedCount === 0;
 
   return (
-    <header className="pixel-frame pixel-frame--plum top-hud">
-      <div className="top-hud__bunting" aria-hidden="true">
-        {Array.from({ length: 24 }, (_, idx) => (
+    <header className="rpg-wood-bar top-hud">
+      <div className="top-hud__garland" aria-hidden="true">
+        {Array.from({ length: 28 }, (_, idx) => (
           <span
             key={idx}
-            className={`top-hud__flag top-hud__flag--${idx % 3}`}
+            className={`top-hud__flower top-hud__flower--${idx % 3}`}
           />
         ))}
       </div>
@@ -60,14 +65,14 @@ export default function TopHudBar({
           <PixelSprite
             grid={CREST_GRID}
             palette={CREST_PALETTE}
-            width={32}
-            height={22}
+            width={36}
+            height={24}
           />
         </div>
         <div>
           <p className="top-hud__eyebrow">
-            <PixelIcon name="snowflake" size={12} />
-            SHAADI SEATING PLANNER
+            <PixelIcon name="sparkle" size={12} />
+            SHAADI GARDEN QUEST · SEATING PLANNER
           </p>
           <h1 className="top-hud__title">{meta.title}</h1>
           <p className="top-hud__meta">
@@ -85,7 +90,9 @@ export default function TopHudBar({
             <PixelIcon name={isReady ? "check" : "warning"} size={12} />
             {isReady
               ? "0 HARD CONFLICTS · READY"
-              : `${hardCount} HARD CONFLICT${hardCount === 1 ? "" : "S"}`}
+              : unseatedCount > 0
+                ? `${unseatedCount} UNSEATED · CHECK SEATS`
+                : `${hardCount} HARD CONFLICT${hardCount === 1 ? "" : "S"}`}
           </span>
         ) : (
           <span className="pixel-badge pixel-badge--gold">

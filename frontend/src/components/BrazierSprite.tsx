@@ -10,7 +10,7 @@ const BRAZIER_GRID = [
   ".....OYYO.....",
   "....OYFFYO....",
   "....OFFFFO....",
-  "...OFRRRRFo...",
+  "...OFRRRRFO...",
   "...OFRYYRFO...",
   "....ORFFRO....",
   "..OGGGGGGGGO..",
@@ -21,13 +21,12 @@ const BRAZIER_GRID = [
 ];
 
 const BRAZIER_PALETTE: Record<string, string> = {
-  O: "#120c1f",
-  Y: "#fff3b0",
-  F: "#ffb703",
-  R: "#ff6b35",
-  o: "#ff8a4c",
-  G: "#f4c95d",
-  B: "#4a3322",
+  O: "#241a26",
+  Y: "#ffe89e",
+  F: "#f5c852",
+  R: "#ef8e38",
+  G: "#bd7a47",
+  B: "#7b4426",
 };
 
 export default function BrazierSprite({

@@ -42,7 +42,10 @@ export default function Home() {
           isPending={planner.isPending}
           lateAdded={planner.lateAdded}
           showDiff={planner.showDiff}
-          canDiff={Boolean(planner.result && planner.lateAdded)}
+          canDiff={Boolean(
+            planner.result &&
+              (planner.lateAdded || planner.movedGuestIds.size > 0),
+          )}
           totalSeats={planner.totalSeats}
           totalGuests={planner.state.guests.length}
           result={planner.result}
@@ -105,6 +108,7 @@ export default function Home() {
                   onChangeFilter={planner.setTableFilter}
                   onChangeSearch={planner.setSearchQuery}
                   onMoveGuest={planner.moveGuestToTable}
+                  onChangeCapacity={planner.changeTableCapacity}
                 />
               ) : null}
             </div>
@@ -148,12 +152,12 @@ export default function Home() {
             </div>
           </>
         ) : (
-          <div className="pixel-frame p-12 flex flex-col items-center justify-center gap-3 text-center">
+          <div className="rpg-board p-12 flex flex-col items-center justify-center gap-3 text-center">
             <BrazierSprite size="lg" />
-            <h2 className="pixel-heading text-lg font-bold text-[#ffe594] m-0">
-              Setting Up the Winter Tent…
+            <h2 className="pixel-heading text-xl font-bold text-[#241a26] m-0">
+              Preparing the Courtyard Mandap…
             </h2>
-            <p className="m-0 text-[12px] text-[#9aa8d4]">
+            <p className="m-0 text-[12px] text-[#5c4033]">
               {planner.statusMessage}
             </p>
           </div>

@@ -96,18 +96,18 @@ export default function GuestDirectoryView({
 
   return (
     <section
-      className="pixel-frame p-4 flex flex-col gap-4"
-      aria-label="Guest Roster"
+      className="rpg-board p-4 flex flex-col gap-4"
+      aria-label="Guest Book"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="pixel-heading text-lg font-bold text-[#ffe594] m-0">
-            Guest &amp; Family Directory
+          <h2 className="pixel-heading text-xl font-bold text-[#241a26] m-0">
+            Royal Guest &amp; Family Book
           </h2>
-          <p className="m-0 mt-0.5 text-[12px] text-[#9aa8d4]">
+          <p className="m-0 mt-0.5 text-[12px] text-[#5c4033]">
             Showing {displayed.length} of {filteredGuests.length} matching
             guests ({state.guests.length} total). Click &ldquo;Locate&rdquo; to
-            highlight them on the Tent Map.
+            highlight them on the Courtyard Map.
           </p>
         </div>
 
@@ -129,7 +129,7 @@ export default function GuestDirectoryView({
       <div
         className="filter-pills"
         role="group"
-        aria-label="Filter guest roster"
+        aria-label="Filter guest book"
       >
         {GUEST_FILTERS.map((item) => (
           <button
@@ -144,10 +144,10 @@ export default function GuestDirectoryView({
         ))}
       </div>
 
-      <div className="overflow-x-auto border-2 border-[#353b6e] bg-[#0b1024]">
+      <div className="overflow-x-auto border-3 border-[#341a10] bg-[#fff8e6]">
         <table className="w-full border-collapse text-left text-[12px]">
           <thead>
-            <tr className="border-b-2 border-[#353b6e] bg-[#141a38] text-[#ffe594] pixel-label text-[10px]">
+            <tr className="border-b-3 border-[#341a10] bg-[#7b4426] text-[#fff6dc] pixel-label text-[10px]">
               <th scope="col" className="py-2.5 px-3">
                 Guest
               </th>
@@ -170,7 +170,7 @@ export default function GuestDirectoryView({
               <tr>
                 <td
                   colSpan={5}
-                  className="py-8 text-center text-[#8a97c2] text-[13px]"
+                  className="py-8 text-center text-[#6a4e3d] text-[13px]"
                 >
                   No guests match the active filter.
                 </td>
@@ -186,7 +186,7 @@ export default function GuestDirectoryView({
                 return (
                   <tr
                     key={guest.id}
-                    className="border-b border-[#1f264d] hover:bg-[#131a38]"
+                    className="border-b border-[#d3b885] hover:bg-[#f6e8c8]"
                   >
                     <td className="py-2 px-3">
                       <div className="flex items-center gap-2.5">
@@ -198,16 +198,16 @@ export default function GuestDirectoryView({
                           size={22}
                         />
                         <div>
-                          <div className="font-semibold text-[#eef2ff]">
+                          <div className="font-semibold text-[#241a26]">
                             {guest.name}
                           </div>
-                          <div className="text-[10px] text-[#8a97c2]">
+                          <div className="text-[10px] text-[#5c4033]">
                             {guest.id} · Age {guest.age}
                           </div>
                         </div>
                       </div>
                     </td>
-                    <td className="py-2 px-3 text-[#b8c4e8]">
+                    <td className="py-2 px-3 text-[#2c1d18] font-medium">
                       {guest.familyId ?? "—"}
                     </td>
                     <td className="py-2 px-3">
@@ -248,7 +248,7 @@ export default function GuestDirectoryView({
                         !isLate &&
                         !isMoved &&
                         !hasConflict ? (
-                          <span className="text-[#6976a3]">Standard</span>
+                          <span className="text-[#7c604e]">Standard</span>
                         ) : null}
                       </div>
                     </td>
@@ -258,7 +258,9 @@ export default function GuestDirectoryView({
                           {table.id} · {table.zone.toUpperCase()}
                         </span>
                       ) : (
-                        <span className="text-[#ff5c8a]">Unseated</span>
+                        <span className="text-[#b81632] font-bold">
+                          Unseated
+                        </span>
                       )}
                     </td>
                     <td className="py-2 px-3 text-right">

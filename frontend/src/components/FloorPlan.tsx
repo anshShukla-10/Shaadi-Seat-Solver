@@ -6,6 +6,15 @@ import BrazierSprite from "./BrazierSprite";
 import DraughtDoor from "./DraughtDoor";
 import InspectorPanel from "./InspectorPanel";
 import PixelIcon from "./pixel/PixelIcon";
+import {
+  MarigoldGarlandSprite,
+  PineTreeSprite,
+  PixelTreeSprite,
+  PottedPlantSprite,
+  RoseBushSprite,
+  StoneFountainSprite,
+  StoneLanternSprite,
+} from "./sprites/GardenProps";
 import MandapStageSprite from "./sprites/MandapStageSprite";
 import TableCard from "./TableCard";
 import type {
@@ -33,6 +42,7 @@ interface FloorPlanProps {
   onChangeFilter: (filter: TableFilter) => void;
   onChangeSearch: (query: string) => void;
   onMoveGuest: (guestId: string, targetTableId: string) => void;
+  onChangeCapacity: (tableId: string, capacity: number) => void;
 }
 
 const FILTER_OPTIONS: Array<{ id: TableFilter; label: string }> = [
@@ -62,18 +72,23 @@ export default function FloorPlan({
   onChangeFilter,
   onChangeSearch,
   onMoveGuest,
+  onChangeCapacity,
 }: FloorPlanProps) {
   const [detailedZoom, setDetailedZoom] = useState(false);
 
-  const { leftTables, rightTables } = useMemo(() => {
+  const { leftTables, rightTables, annexTables } = useMemo(() => {
     const left: Table[] = [];
     const right: Table[] = [];
-    state.tables.forEach((table, index) => {
+    state.tables.slice(0, 40).forEach((table, index) => {
       const column = index % 8;
       if (column < 4) left.push(table);
       else right.push(table);
     });
-    return { leftTables: left, rightTables: right };
+    return {
+      leftTables: left,
+      rightTables: right,
+      annexTables: state.tables.slice(40),
+    };
   }, [state.tables]);
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
@@ -144,7 +159,7 @@ export default function FloorPlan({
   return (
     <div className="map-workspace">
       <div className="map-stage-column">
-        <div className="pixel-frame map-toolbar">
+        <div className="rpg-board map-toolbar">
           <div
             className="filter-pills"
             role="group"
@@ -164,7 +179,7 @@ export default function FloorPlan({
           </div>
 
           <div className="flex items-center gap-2 flex-wrap">
-            <div className="relative flex items-center">
+            <div>
               <label htmlFor="map-search" className="sr-only">
                 Find guest, family, or table
               </label>
@@ -196,59 +211,119 @@ export default function FloorPlan({
 
         <LayoutGroup id="floor-plan">
           <div
-            className="tent-viewport"
+            className="courtyard-viewport"
             tabIndex={0}
-            aria-label="Winter wedding tent floor plan"
+            aria-label="Floral garden wedding courtyard map"
           >
             <div
-              className={`tent-canvas ${detailedZoom ? "tent-canvas--detailed" : ""}`}
+              className={`courtyard-canvas ${detailedZoom ? "courtyard-canvas--detailed" : ""}`}
             >
-              <MandapStageSprite />
+              {/* North Garden Flora flanking the Rose Archway Mandap */}
+              <div className="courtyard-north-flora">
+                <div
+                  className="hidden sm:flex items-end gap-1.5"
+                  aria-hidden="true"
+                >
+                  <PineTreeSprite size={54} />
+                  <PixelTreeSprite size={78} />
+                  <RoseBushSprite size={42} />
+                </div>
 
-              <div className="tent-perimeter">
-                <BrazierSprite
-                  size="md"
-                  className="tent-brazier-corner tent-brazier-corner--tl"
-                />
-                <BrazierSprite
-                  size="md"
-                  className="tent-brazier-corner tent-brazier-corner--tr"
-                />
-                <BrazierSprite
-                  size="md"
-                  className="tent-brazier-corner tent-brazier-corner--bl"
-                />
-                <BrazierSprite
-                  size="md"
-                  className="tent-brazier-corner tent-brazier-corner--br"
-                />
+                <MandapStageSprite />
 
-                <div className="tent-door-slot tent-door-slot--left">
+                <div
+                  className="hidden sm:flex items-end gap-1.5"
+                  aria-hidden="true"
+                >
+                  <RoseBushSprite size={42} />
+                  <PixelTreeSprite size={78} />
+                  <PineTreeSprite size={54} />
+                </div>
+              </div>
+
+              {/* Sandstone Terrace + Lush Dining Lawns + Central Fountain Walkway */}
+              <div className="courtyard-terrace">
+                <div className="courtyard-swag" aria-hidden="true">
+                  <MarigoldGarlandSprite count={22} />
+                </div>
+                <div className="courtyard-corner-prop courtyard-corner-prop--tl">
+                  <div className="flex items-end gap-1">
+                    <BrazierSprite size="md" />
+                    <RoseBushSprite size={28} />
+                  </div>
+                </div>
+                <div className="courtyard-corner-prop courtyard-corner-prop--tr">
+                  <div className="flex items-end gap-1">
+                    <RoseBushSprite size={28} />
+                    <BrazierSprite size="md" />
+                  </div>
+                </div>
+                <div className="courtyard-corner-prop courtyard-corner-prop--bl">
+                  <div className="flex items-end gap-1">
+                    <PottedPlantSprite size={28} />
+                    <PixelTreeSprite size={42} />
+                  </div>
+                </div>
+                <div className="courtyard-corner-prop courtyard-corner-prop--br">
+                  <div className="flex items-end gap-1">
+                    <PixelTreeSprite size={42} />
+                    <PottedPlantSprite size={28} />
+                  </div>
+                </div>
+
+                <div className="courtyard-door-slot courtyard-door-slot--left">
                   <DraughtDoor side="left" />
                 </div>
-                <div className="tent-door-slot tent-door-slot--right">
+                <div className="courtyard-door-slot courtyard-door-slot--right">
                   <DraughtDoor side="right" />
                 </div>
 
-                <div className="tent-wings">
-                  <div className="tent-wing-grid">
+                <div className="courtyard-wings">
+                  <div className="courtyard-lawn-wing">
                     {leftTables.map(renderTable)}
                   </div>
 
-                  <div className="tent-aisle" aria-hidden="true">
-                    {Array.from({ length: 6 }, (_, idx) => (
-                      <span
-                        key={idx}
-                        className="tent-aisle__lantern"
-                        style={{ animationDelay: `${(idx % 3) * 0.35}s` }}
-                      />
-                    ))}
+                  <div className="courtyard-walkway" aria-hidden="true">
+                    <div className="courtyard-walkway__landing">
+                      <StoneLanternSprite size={24} />
+                      <span>GARDEN WALK</span>
+                    </div>
+                    <div className="courtyard-walkway__stones">
+                      <i /><i /><i /><i /><i />
+                    </div>
+                    <div className="courtyard-walkway__petals">
+                      <i /><i /><i /><i /><i />
+                    </div>
+                    <RoseBushSprite size={32} />
+                    <StoneFountainSprite size={46} />
+                    <RoseBushSprite size={32} />
+                    <div className="courtyard-walkway__petals">
+                      <i /><i /><i /><i /><i />
+                    </div>
+                    <div className="courtyard-walkway__stones">
+                      <i /><i /><i /><i /><i />
+                    </div>
+                    <StoneLanternSprite size={24} />
                   </div>
 
-                  <div className="tent-wing-grid">
+                  <div className="courtyard-lawn-wing">
                     {rightTables.map(renderTable)}
                   </div>
                 </div>
+
+                {annexTables.length > 0 ? (
+                  <div
+                    className="courtyard-annex"
+                    aria-label="Garden annex tables"
+                  >
+                    <span className="courtyard-annex__label">
+                      GARDEN ANNEX · EXTRA SEATING
+                    </span>
+                    <div className="courtyard-annex__tables">
+                      {annexTables.map(renderTable)}
+                    </div>
+                  </div>
+                ) : null}
               </div>
             </div>
           </div>
@@ -267,6 +342,7 @@ export default function FloorPlan({
         showDiff={showDiff}
         onSelectTable={onSelectTable}
         onMoveGuest={onMoveGuest}
+        onChangeCapacity={onChangeCapacity}
       />
     </div>
   );

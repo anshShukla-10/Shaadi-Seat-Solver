@@ -25,7 +25,6 @@ export default function QuickGuideDialog({
     }
   }, [open]);
 
-  // Progressive fallback for browsers lacking HTMLDialogElement closedBy="any"
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog || "closedBy" in HTMLDialogElement.prototype) return;
@@ -64,16 +63,16 @@ export default function QuickGuideDialog({
       className="pixel-dialog"
     >
       <div className="p-5 flex flex-col gap-4">
-        <div className="flex items-start justify-between gap-3 border-b-2 border-dashed border-[#3b4275] pb-3">
+        <div className="flex items-start justify-between gap-3 border-b-2 border-dashed border-[#b59467] pb-3">
           <div>
-            <p className="pixel-label text-[10px] text-[#84e6ff] m-0">
+            <p className="pixel-label text-[10px] text-[#7b4426] m-0">
               HOW THIS WORKS
             </p>
             <h2
               id="guide-dialog-title"
-              className="pixel-heading text-xl font-bold text-[#ffe594] m-0 mt-1"
+              className="pixel-heading text-xl font-bold text-[#241a26] m-0 mt-1"
             >
-              Shaadi Seating Quick Guide
+              Shaadi Courtyard Quick Guide
             </h2>
           </div>
           <form method="dialog">
@@ -88,40 +87,40 @@ export default function QuickGuideDialog({
           </form>
         </div>
 
-        <ol className="m-0 pl-5 flex flex-col gap-2.5 text-[13px] text-[#dbe3ff]">
+        <ol className="m-0 pl-5 flex flex-col gap-2.5 text-[13px] text-[#2c1d18]">
           <li>
-            <strong className="text-[#ffe594]">1. Auto-Seat Guests:</strong>{" "}
-            Places all 400 guests across 40 winter tent tables while keeping
-            feuding guests apart, wheelchairs on ramp-accessible tables, and
-            families cozy.
+            <strong className="text-[#7b4426]">1. Solve Seating:</strong>{" "}
+            Seats all 400 guests across 42 garden tables while keeping feuding
+            guests apart, wheelchairs on ramp tables, and families together.
           </li>
           <li>
-            <strong className="text-[#ff8aad]">2. Simulate Late RSVP:</strong>{" "}
+            <strong className="text-[#b81632]">2. Simulate Late RSVP:</strong>{" "}
             Adds 8 surprise guests (including 1 wheelchair guest) and runs an
-            incremental re-solve that avoids disrupting already-seated guests.
+            incremental re-solve with minimal disruption to seated guests.
           </li>
           <li>
-            <strong className="text-[#84e6ff]">3. Inspect &amp; Adjust:</strong>{" "}
-            Click any table on the Tent Map to view seated guests in the right
-            panel, check conflicts in the Quest Log, or manually move a guest.
+            <strong className="text-[#196566]">3. Inspect &amp; Adjust:</strong>{" "}
+            Click any banquet table on the lawn to view guests in the side
+            parchment scroll, inspect alerts, manually move a guest, or set
+            each table between 5 and 10 seats.
           </li>
         </ol>
 
-        <div className="grid grid-cols-2 gap-2.5 bg-[#0b1024] border-2 border-[#353b6e] p-3 text-[11px]">
+        <div className="grid grid-cols-2 gap-2.5 bg-[#fff8e6] border-2 border-[#7b4426] p-3 text-[11px] text-[#241a26]">
           <div className="flex items-center gap-2">
-            <PixelIcon name="flame" size={14} className="text-[#ff8a4c]" />
-            <span>Warm Zone (Heaters)</span>
+            <PixelIcon name="flame" size={14} className="text-[#ef8e38]" />
+            <span>Warm Zone (Braziers)</span>
           </div>
           <div className="flex items-center gap-2">
-            <PixelIcon name="door" size={14} className="text-[#84e6ff]" />
+            <PixelIcon name="door" size={14} className="text-[#196566]" />
             <span>Draught Zone (Doors)</span>
           </div>
           <div className="flex items-center gap-2">
-            <PixelIcon name="wheelchair" size={14} className="text-[#63e6a0]" />
+            <PixelIcon name="wheelchair" size={14} className="text-[#1e6b35]" />
             <span>Wheelchair Ramp</span>
           </div>
           <div className="flex items-center gap-2">
-            <PixelIcon name="eye" size={14} className="text-[#ff8aad]" />
+            <PixelIcon name="eye" size={14} className="text-[#d42d49]" />
             <span>Mandap Stage View</span>
           </div>
         </div>

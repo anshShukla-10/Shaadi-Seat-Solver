@@ -1,0 +1,168 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  Shaadi Seating Solver - Python 3.12, OR-Tools CP-SAT, Lambda, API Gateway,
+  Step Functions (Validate -> Solve/Resolve -> Score), and SAM.
+
+Globals:
+  Function:
+    Runtime: python3.12
+    Architectures:
+      - x86_64
+    Timeout: 60
+    MemorySize: 2048
+    Environment:
+      Variables:
+        SOLVER_TIME_LIMIT_SECONDS: "5"
+        SOLVER_WORKERS: "4"
+        SOLVER_SEED: "42"
+        PYTHONUNBUFFERED: "1"
+
+Resources:
+  WeddingApi:
+    Type: AWS::Serverless::Api
+    Properties:
+      StageName: Prod
+      Cors:
+        AllowOrigin: "'*'"
+        AllowHeaders: "'Content-Type'"
+        AllowMethods: "'GET,POST,OPTIONS'"
+
+  HealthFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: .
+      Handler: src.handlers.health.lambda_handler
+      Description: GET /health status endpoint
+      Timeout: 10
+      MemorySize: 256
+      Events:
+        Health:
+          Type: Api
+          Properties:
+            RestApiId: !Ref WeddingApi
+            Path: /health
+            Method: get
+
+  SolveFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: .
+      Handler: src.handlers.solve.lambda_handler
+      Description: POST /solve CP-SAT seating solver
+      Events:
+        Solve:
+          Type: Api
+          Properties:
+            RestApiId: !Ref WeddingApi
+            Path: /solve
+            Method: post
+
+  ResolveFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: .
+      Handler: src.handlers.resolve.lambda_handler
+      Description: POST /resolve minimal-disruption late RSVP solver
+      Events:
+        Resolve:
+          Type: Api
+          Properties:
+            RestApiId: !Ref WeddingApi
+            Path: /resolve
+            Method: post
+
+  ValidateFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: .
+      Handler: src.handlers.solve.validate_handler
+      Description: Step Functions Validate task
+      Timeout: 15
+      MemorySize: 512
+
+  ScoreFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: .
+      Handler: src.handlers.solve.score_handler
+      Description: Step Functions Score task
+      Timeout: 30
+      MemorySize: 512
+
+  PlanningStateMachineRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service:
+                - states.amazonaws.com
+            Action:
+              - sts:AssumeRole
+      Policies:
+        - PolicyName: InvokeSeatingLambdas
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action:
+                  - lambda:InvokeFunction
+                Resource:
+                  - !GetAtt ValidateFunction.Arn
+                  - !GetAtt SolveFunction.Arn
+                  - !GetAtt ResolveFunction.Arn
+                  - !GetAtt ScoreFunction.Arn
+
+  PlanningStateMachine:
+    Type: AWS::Serverless::StateMachine
+    Properties:
+      Name: shaadi-seating-workflow
+      Role: !GetAtt PlanningStateMachineRole.Arn
+      Definition:
+        Comment: Validate input, run Solve or Resolve, then score the resulting plan.
+        StartAt: Validate
+        States:
+          Validate:
+            Type: Task
+            Resource: !GetAtt ValidateFunction.Arn
+            ResultPath: "$"
+            Next: ChooseOperation
+          ChooseOperation:
+            Type: Choice
+            Choices:
+              - Variable: "$.operation"
+                StringEquals: resolve
+                Next: ResolveTask
+            Default: SolveTask
+          SolveTask:
+            Type: Task
+            Resource: !GetAtt SolveFunction.Arn
+            ResultPath: "$.result"
+            Next: ScoreTask
+          ResolveTask:
+            Type: Task
+            Resource: !GetAtt ResolveFunction.Arn
+            ResultPath: "$.result"
+            Next: ScoreTask
+          ScoreTask:
+            Type: Task
+            Resource: !GetAtt ScoreFunction.Arn
+            ResultPath: "$.scored"
+            End: true
+
+Outputs:
+  ApiBaseUrl:
+    Description: API Gateway base URL for POST /solve, POST /resolve, GET /health
+    Value: !Sub "https://${WeddingApi}.execute-api.${AWS::Region}.amazonaws.com/Prod"
+  PlanningStateMachineArn:
+    Description: Step Functions Validate -> Solve/Resolve -> Score state machine
+    Value: !Ref PlanningStateMachine
+
+Metadata:
+  SamCli:
+    Python:
+      RequireRuntimes:
+        - python3.12

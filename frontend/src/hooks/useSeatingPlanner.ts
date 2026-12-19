@@ -7,6 +7,7 @@ import {
   getDefaultEngineMode,
   getSeatingProvider,
 } from "@/lib/api";
+import { resolveLocal } from "@/lib/localSolver";
 import { createLateRsvp, createMockWedding } from "@/lib/mockData";
 import type {
   ApiHealthStatus,
@@ -62,7 +63,7 @@ export function useSeatingPlanner() {
 
   const [isPending, setIsPending] = useState(true);
   const [statusMessage, setStatusMessage] = useState(
-    "Seating 400 guests across 40 winter tent tables…",
+    "Seating 400 guests across 42 garden tables…",
   );
   const [error, setError] = useState<string | null>(null);
   const [confettiNonce, setConfettiNonce] = useState(0);
@@ -70,7 +71,10 @@ export function useSeatingPlanner() {
   const abortRef = useRef<AbortController | null>(null);
 
   const triggerConfettiIfPerfect = useCallback((next: SolveResult) => {
-    if (next.stats.hardConflictCount === 0) {
+    if (
+      next.stats.hardConflictCount === 0 &&
+      (next.plan.unseated?.length ?? 0) === 0
+    ) {
       setConfettiNonce((n) => n + 1);
     }
   }, []);
@@ -264,6 +268,49 @@ export function useSeatingPlanner() {
     [engineMode, isPending, previousPlan, result, state],
   );
 
+  const changeTableCapacity = useCallback(
+    async (tableId: string, capacity: number) => {
+      if (
+        !result ||
+        isPending ||
+        !Number.isInteger(capacity) ||
+        capacity < 5 ||
+        capacity > 10 ||
+        !state.tables.some((table) => table.id === tableId)
+      ) {
+        return;
+      }
+      const nextState: WeddingState = {
+        ...state,
+        tables: state.tables.map((table) =>
+          table.id === tableId ? { ...table, capacity } : table,
+        ),
+      };
+      setError(null);
+      try {
+        const next = resolveLocal(nextState, result.plan);
+        const moved = next.movedGuestIds.length;
+        const unseated = next.plan.unseated?.length ?? 0;
+        setState(next.state);
+        setResult(next);
+        setPreviousPlan(result.plan);
+        if (moved > 0) setShowDiff(true);
+        setStatusMessage(
+          unseated > 0
+            ? `${tableId} set to ${capacity} seats · ${unseated} guest(s) still need a seat — raise another table or press Solve.`
+            : moved > 0
+              ? `${tableId} set to ${capacity} seats · re-seated ${moved} displaced guest(s).`
+              : `${tableId} set to ${capacity} seats · all guests seated.`,
+        );
+      } catch (err: unknown) {
+        setError(
+          err instanceof Error ? err.message : "Failed to change table seats",
+        );
+      }
+    },
+    [isPending, result, state],
+  );
+
   const importWeddingJson = useCallback(
     async (rawJson: string) => {
       let parsed: unknown;
@@ -426,6 +473,7 @@ export function useSeatingPlanner() {
     handleSimulateRsvp,
     handleReset,
     moveGuestToTable,
+    changeTableCapacity,
     importWeddingJson,
     jumpToTable,
   };

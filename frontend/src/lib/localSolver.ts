@@ -873,6 +873,30 @@ export function resolveLocal(
     }
   }
 
+  const occupantsByTable = new Map<string, string[]>();
+  for (const [guestId, tableId] of initial) {
+    const occupants = occupantsByTable.get(tableId) ?? [];
+    occupants.push(guestId);
+    occupantsByTable.set(tableId, occupants);
+  }
+  for (const table of state.tables) {
+    const occupants = occupantsByTable.get(table.id);
+    if (!occupants || occupants.length <= table.capacity) continue;
+    const priority = (guestId: string) => {
+      const guest = problem.guestsById.get(guestId);
+      if (!guest) return 0;
+      if (guest.wheelchair) return 3;
+      if (guest.elderly) return 2;
+      return guest.familyId ? 1 : 0;
+    };
+    occupants.sort(
+      (a, b) => priority(b) - priority(a) || a.localeCompare(b),
+    );
+    for (const guestId of occupants.slice(table.capacity)) {
+      initial.delete(guestId);
+    }
+  }
+
   const working = createWorking(initial);
   greedyPlace(problem, working);
   hillClimb(problem, working, iterations, rng);

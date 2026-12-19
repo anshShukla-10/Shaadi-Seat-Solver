@@ -14,19 +14,20 @@ interface GuestSpriteProps {
   size?: number;
 }
 
+// Color palettes harmonized with public/inspo floral garden hues
 const OUTFIT_PALETTES = [
-  { main: "#d94f70", trim: "#f4c95d" }, // Crimson & gold
-  { main: "#2a9d8f", trim: "#ffe08a" }, // Teal & marigold
-  { main: "#457b9d", trim: "#e9c46a" }, // Royal blue & brass
-  { main: "#9b5de5", trim: "#ffcf66" }, // Plum & saffron
-  { main: "#e76f51", trim: "#fff1c1" }, // Terracotta & ivory
-  { main: "#3d8b5e", trim: "#f4c95d" }, // Emerald & gold
-  { main: "#c85a32", trim: "#ffd166" }, // Rust & amber
-  { main: "#5e60ce", trim: "#9fe8ff" }, // Indigo & silver
+  { main: "#d42d49", trim: "#f5c852" }, // Rose crimson & gold
+  { main: "#3f6e37", trim: "#ffe89e" }, // Garden emerald & marigold
+  { main: "#59c5bd", trim: "#f6e8c8" }, // Fountain aqua & cream
+  { main: "#ef8e38", trim: "#fff6dc" }, // Marigold & ivory
+  { main: "#b86fc9", trim: "#ffe89e" }, // Hydrangea lilac & gold
+  { main: "#7b4426", trim: "#f5c852" }, // Cedar brown & brass
+  { main: "#ff6b86", trim: "#f6e8c8" }, // Petal pink & cream
+  { main: "#3c6e8f", trim: "#f5c852" }, // Slate blue & gold
 ];
 
-const HAIR_COLORS = ["#1e1310", "#3a2319", "#111524", "#4d2c1e"];
-const SKIN_TONES = ["#f4cba6", "#e1ac7d", "#c78b60", "#a66948", "#875035"];
+const HAIR_COLORS = ["#241a26", "#42271d", "#2c2233", "#5c3624"];
+const SKIN_TONES = ["#f5cda7", "#e3ae7e", "#c98c62", "#a86b4a", "#8a5237"];
 
 function hashString(value: string): number {
   let hash = 0;
@@ -36,90 +37,90 @@ function hashString(value: string): number {
   return Math.abs(hash);
 }
 
-// 14x16 crisp pixel grids for Indian wedding guests
-const SHERWANI_GRID = [
-  "....OOOOOO....",
-  "...OHHHHHHO...",
-  "...OHSSSSHO...",
-  "...OHSSSSHO...",
-  "....OSSSSO....",
-  "...OOBTTBOO...",
-  "..OOBBTTBBOO..",
-  "..OSSBTTBSSO..",
-  "..O.OBBBBO.O..",
-  "....OBTTBO....",
-  "....OBBBBO....",
-  "....OB..BO....",
-  "....OO..OO....",
-  "..............",
+// Authentic 16x16 top-down chibi RPG sprites (6x6 head, 4px torso, anchored feet)
+const KURTA_GRID = [
+  ".....OOOOOO.....",
+  "....OHHHHHHO....",
+  "...OHHHHHHHHO...",
+  "...OHSSSSSSHO...",
+  "...OOSSEESSOO...",
+  "....OSSSSSSO....",
+  "...OOBBTTBBOO...",
+  "..OSOBBTTBBOSO..",
+  "..OO.OBBBBO.OO..",
+  ".....OBTTBO.....",
+  ".....OBBBBO.....",
+  ".....OB..BO.....",
+  ".....OO..OO.....",
+  "................",
 ];
 
-const TURBAN_GRID = [
-  "...OTTTTTTO...",
-  "..OOTTTTTTOO..",
-  "..OOHHHHHHOO..",
-  "...OHSSSSHO...",
-  "....OSSSSO....",
-  "...OOBTTBOO...",
-  "..OOBBTTBBOO..",
-  "..OSSBTTBSSO..",
-  "..O.OBBBBO.O..",
-  "....OBTTBO....",
-  "....OBBBBO....",
-  "....OB..BO....",
-  "....OO..OO....",
-  "..............",
+const SAFA_GRID = [
+  "....OOTTTTOO....",
+  "...OTTTTTTTTO...",
+  "...OOHHHHHHOO...",
+  "...OHSSSSSSHO...",
+  "...OOSSEESSOO...",
+  "....OSSSSSSO....",
+  "...OOBBTTBBOO...",
+  "..OSOBBTTBBOSO..",
+  "..OO.OBBBBO.OO..",
+  ".....OBTTBO.....",
+  ".....OBBBBO.....",
+  ".....OB..BO.....",
+  ".....OO..OO.....",
+  "................",
 ];
 
 const LEHENGA_GRID = [
-  "....OOOOOO....",
-  "...OHHHHHHO...",
-  "..OOHSSSSHOO..",
-  "..O.OSSSSO.O..",
-  "...O.OSSO.O...",
-  "..OOBBTTBBOO..",
-  "..OTBBBBBBTO..",
-  ".OOTBBBBBBTOO.",
-  ".O..OBBBBO..O.",
-  "...OOBTTBOO...",
-  "..OOBBBBBBOO..",
-  "..OOTTTTTTOO..",
-  "....OO..OO....",
-  "..............",
+  ".....OOOOOO.....",
+  "....OHHHHHHO....",
+  "...OOHHHHHHOO...",
+  "...OOHSSSSHOO...",
+  "...OOSSEESSOO...",
+  "....OSSSSSSO....",
+  "...OOBBTTBBOO...",
+  "..OTOBBBBBBOTO..",
+  "..OO.OBBBBO.OO..",
+  "....OOBTTBOO....",
+  "...OOBBBBBBOO...",
+  "...OOTTTTTTOO...",
+  ".....OO..OO.....",
+  "................",
 ];
 
 const ELDERLY_GRID = [
-  "....OOOOOO....",
-  "...OHHHHHHO...",
-  "...OHSSSSHO...",
-  "...OHSSSSHO...",
-  "....OSSSSO....",
-  "...OOBTTBOO...",
-  "..OOBBTTBBOO..",
-  "..OSSBTTBSSO..",
-  "..O.OBBBBO.OC.",
-  "....OBTTBO..C.",
-  "....OBBBBO..C.",
-  "....OB..BO..C.",
-  "....OO..OO..C.",
-  "..............",
+  ".....OOOOOO.....",
+  "....OHHHHHHO....",
+  "...OHHHHHHHHO...",
+  "...OHSSSSSSHO...",
+  "...OOSSEESSOO...",
+  "....OSSSSSSO....",
+  "...OOBBTTBBOO...",
+  "..OSOBBTTBBOSO..",
+  "..OO.OBBBBO.OCC.",
+  ".....OBTTBO..C..",
+  ".....OBBBBO..C..",
+  ".....OB..BO..C..",
+  ".....OO..OO..C..",
+  "................",
 ];
 
 const WHEELCHAIR_GRID = [
-  "....OOOOOO....",
-  "...OHHHHHHO...",
-  "...OHSSSSHO...",
-  "....OSSSSO....",
-  "...OOBTTBOO...",
-  "..OOBBTTBBOO..",
-  "..OWWBBBBWWO..",
-  "..OW.WTTW.WO..",
-  ".OWWWBBBBWWWO.",
-  ".OW.W....W.WO.",
-  ".OWWW....WWWO.",
-  "..OO......OO..",
-  "..............",
-  "..............",
+  ".....OOOOOO.....",
+  "....OHHHHHHO....",
+  "...OHHHHHHHHO...",
+  "...OHSSSSSSHO...",
+  "....OSSSSSSO....",
+  "...OOBBTTBBOO...",
+  "..OWWBBBBBBWWO..",
+  "..OW.WBTTBW.WO..",
+  ".OWWWBBBBBBWWWO.",
+  ".OW.W......W.WO.",
+  ".OWWW......WWWO.",
+  "..OO........OO..",
+  "................",
+  "................",
 ];
 
 export default function GuestSprite({
@@ -137,11 +138,11 @@ export default function GuestSprite({
   const outfit = OUTFIT_PALETTES[familyHash % OUTFIT_PALETTES.length];
   const skin = SKIN_TONES[personalHash % SKIN_TONES.length];
   const hair = guest.elderly
-    ? "#dce3f0"
+    ? "#ebe5d8"
     : HAIR_COLORS[(personalHash >> 2) % HAIR_COLORS.length];
 
   const compiled = useMemo(() => {
-    let grid = SHERWANI_GRID;
+    let grid = KURTA_GRID;
     if (guest.wheelchair) {
       grid = WHEELCHAIR_GRID;
     } else if (guest.elderly) {
@@ -149,22 +150,23 @@ export default function GuestSprite({
     } else if (personalHash % 3 === 0) {
       grid = LEHENGA_GRID;
     } else if (personalHash % 5 === 0) {
-      grid = TURBAN_GRID;
+      grid = SAFA_GRID;
     }
 
     const activeMain =
-      moved && showDiff ? "#f4c95d" : isLateRsvp ? "#ff5c8a" : outfit.main;
+      moved && showDiff ? "#f5c852" : isLateRsvp ? "#ff6b86" : outfit.main;
     const activeTrim =
-      moved && showDiff ? "#fff8d6" : isLateRsvp ? "#ffe08a" : outfit.trim;
+      moved && showDiff ? "#fff8dc" : isLateRsvp ? "#ffe89e" : outfit.trim;
 
     const palette: Record<string, string> = {
-      O: highlighted ? "#9fe8ff" : moved && showDiff ? "#fff3b0" : "#120c1f",
+      O: highlighted ? "#92ebf2" : "#241a26",
+      E: "#241a26",
       H: hair,
       S: skin,
       B: activeMain,
       T: activeTrim,
-      C: "#f4c95d",
-      W: "#9fe8ff",
+      C: "#bd7a47",
+      W: "#59c5bd",
     };
 
     return compilePixelRuns(grid, palette);

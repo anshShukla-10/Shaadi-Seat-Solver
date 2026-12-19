@@ -101,18 +101,17 @@ export default function RulesAndApiView({
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
-      {/* Left: Scoring Rules & Full Conflict Ledger */}
-      <section className="pixel-frame p-4 flex flex-col gap-4">
+      <section className="rpg-board p-4 flex flex-col gap-4">
         <div>
-          <p className="pixel-label text-[10px] text-[#ffe594] m-0">
+          <p className="pixel-label text-[10px] text-[#7b4426] m-0">
             DETERMINISTIC SCORING GUIDE
           </p>
-          <h2 className="pixel-heading text-lg font-bold text-[#fff6dc] m-0 mt-0.5">
+          <h2 className="pixel-heading text-xl font-bold text-[#241a26] m-0 mt-0.5">
             Seating Rules &amp; Penalties
           </h2>
-          <p className="m-0 mt-1 text-[12px] text-[#9aa8d4]">
-            These rules mirror <code>backend/internal/solver/score.go</code> so
-            the local solver and Go Lambda produce identical penalty scores.
+          <p className="m-0 mt-1 text-[12px] text-[#5c4033]">
+            These rules mirror <code>backend/src/solver.py</code> so
+            the local solver and Python CP-SAT Lambda produce identical penalty scores.
           </p>
         </div>
 
@@ -120,10 +119,10 @@ export default function RulesAndApiView({
           {RULE_CATALOG.map((rule) => (
             <li
               key={rule.title}
-              className="p-3 border-2 border-[#353b6e] bg-[#0b1024] flex flex-col gap-1"
+              className="p-3 border-2 border-[#7b4426] bg-[#fff8e6] flex flex-col gap-1"
             >
               <div className="flex items-center justify-between gap-2 flex-wrap">
-                <span className="font-semibold text-[13px] text-[#eef2ff] flex items-center gap-2">
+                <span className="font-semibold text-[13px] text-[#241a26] flex items-center gap-2">
                   <span
                     className={`pixel-badge ${
                       rule.severity === "hard"
@@ -135,23 +134,23 @@ export default function RulesAndApiView({
                   </span>
                   {rule.title}
                 </span>
-                <span className="text-[11px] text-[#84e6ff] font-mono">
+                <span className="text-[11px] text-[#196566] font-mono font-semibold">
                   {rule.penalty}
                 </span>
               </div>
-              <p className="m-0 text-[12px] text-[#9aa8d4]">
+              <p className="m-0 text-[12px] text-[#5c4033]">
                 {rule.description}
               </p>
             </li>
           ))}
         </ul>
 
-        <div className="border-t-2 border-dashed border-[#353b6e] pt-3 flex flex-col gap-2">
-          <h3 className="pixel-label text-[10px] text-[#ffe594] m-0">
+        <div className="border-t-2 border-dashed border-[#b59467] pt-3 flex flex-col gap-2">
+          <h3 className="pixel-label text-[10px] text-[#7b4426] m-0">
             ALL ACTIVE CONFLICTS ({result.conflicts.length})
           </h3>
           {result.conflicts.length === 0 ? (
-            <p className="m-0 text-[12px] text-[#63e6a0] flex items-center gap-1.5">
+            <p className="m-0 text-[12px] text-[#1e6b35] font-semibold flex items-center gap-1.5">
               <PixelIcon name="check" size={13} />
               Zero active conflicts in the current plan.
             </p>
@@ -189,26 +188,25 @@ export default function RulesAndApiView({
         </div>
       </section>
 
-      {/* Right: Backend Integration Console */}
-      <section className="pixel-frame pixel-frame--gold p-4 flex flex-col gap-4">
+      <section className="rpg-board p-4 flex flex-col gap-4">
         <div>
-          <p className="pixel-label text-[10px] text-[#84e6ff] m-0">
-            GO + AWS SAM INTEGRATION READY
+          <p className="pixel-label text-[10px] text-[#196566] m-0">
+            PYTHON + AWS SAM INTEGRATION READY
           </p>
-          <h2 className="pixel-heading text-lg font-bold text-[#ffe594] m-0 mt-0.5">
+          <h2 className="pixel-heading text-xl font-bold text-[#241a26] m-0 mt-0.5">
             Backend Connection &amp; Data
           </h2>
-          <p className="m-0 mt-1 text-[12px] text-[#b8c4e8]">
+          <p className="m-0 mt-1 text-[12px] text-[#5c4033]">
             The frontend routes all <code>solve</code> and <code>resolve</code>{" "}
             calls through <code>SeatingProvider</code> in{" "}
-            <code>src/lib/api/</code>. When you deploy your Go Lambdas, set{" "}
+            <code>src/lib/api/</code>. When you deploy your Python Lambdas, set{" "}
             <code>NEXT_PUBLIC_API_BASE_URL</code> and switch engines below.
           </p>
         </div>
 
-        <div className="p-3 border-2 border-[#353b6e] bg-[#0b1024] flex flex-col gap-2.5">
+        <div className="p-3 border-2 border-[#7b4426] bg-[#fff8e6] flex flex-col gap-2.5">
           <div className="flex items-center justify-between gap-2 flex-wrap">
-            <span className="pixel-label text-[10px] text-[#ffe594]">
+            <span className="pixel-label text-[10px] text-[#5c4033]">
               SOLVER ENGINE
             </span>
             <span
@@ -258,43 +256,44 @@ export default function RulesAndApiView({
             </button>
           </div>
 
-          <p className="m-0 text-[11px] text-[#9aa8d4]">
+          <p className="m-0 text-[11px] text-[#5c4033]">
             Base URL:{" "}
-            <code className="text-[#84e6ff]">
+            <code className="text-[#196566] font-semibold">
               {apiHealth.baseUrl ?? "(not set — add to .env.local)"}
             </code>
           </p>
-          <p className="m-0 text-[11px] text-[#b8c4e8]">{apiHealth.message}</p>
+          <p className="m-0 text-[11px] text-[#241a26]">{apiHealth.message}</p>
         </div>
 
-        <div className="p-3 border-2 border-[#353b6e] bg-[#0b1024] flex flex-col gap-2">
-          <h3 className="pixel-label text-[10px] text-[#ffe594] m-0">
-            EXPECTED GO LAMBDA ENDPOINTS
+        <div className="p-3 border-2 border-[#7b4426] bg-[#fff8e6] flex flex-col gap-2">
+          <h3 className="pixel-label text-[10px] text-[#5c4033] m-0">
+            EXPECTED PYTHON LAMBDA ENDPOINTS
           </h3>
-          <ul className="list-none m-0 p-0 flex flex-col gap-1.5 text-[11px] text-[#dbe3ff]">
+          <ul className="list-none m-0 p-0 flex flex-col gap-1.5 text-[11px] text-[#241a26]">
             <li>
-              <code className="text-[#63e6a0]">POST /solve</code> → body:{" "}
-              <code>WeddingState</code> → returns <code>SolveResult</code>
-            </li>
-            <li>
-              <code className="text-[#63e6a0]">POST /resolve</code> → body:{" "}
-              <code>{`{ state, previousPlan }`}</code> → returns{" "}
+              <code className="text-[#1e6b35] font-semibold">POST /solve</code>{" "}
+              → body: <code>WeddingState</code> → returns{" "}
               <code>SolveResult</code>
             </li>
             <li>
-              <code className="text-[#84e6ff]">GET /health</code> → optional
-              status check for live indicator
+              <code className="text-[#1e6b35] font-semibold">POST /resolve</code>{" "}
+              → body: <code>{`{ state, previousPlan }`}</code> → returns{" "}
+              <code>SolveResult</code>
+            </li>
+            <li>
+              <code className="text-[#196566] font-semibold">GET /health</code>{" "}
+              → optional status check for live indicator
             </li>
           </ul>
         </div>
 
-        <div className="p-3 border-2 border-[#353b6e] bg-[#0b1024] flex flex-col gap-2.5">
-          <h3 className="pixel-label text-[10px] text-[#ffe594] m-0">
+        <div className="p-3 border-2 border-[#7b4426] bg-[#fff8e6] flex flex-col gap-2.5">
+          <h3 className="pixel-label text-[10px] text-[#5c4033] m-0">
             DATASET IMPORT / EXPORT (JSON)
           </h3>
-          <p className="m-0 text-[11px] text-[#9aa8d4]">
+          <p className="m-0 text-[11px] text-[#5c4033]">
             Load <code>backend/data/wedding_seed.json</code> directly or export
-            your current state and seating plan to test your Go backend locally.
+            your current state and seating plan to test your Python backend locally.
           </p>
           <div className="flex flex-wrap gap-2">
             <input

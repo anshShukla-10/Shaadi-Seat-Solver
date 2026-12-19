@@ -2,43 +2,48 @@
 
 import PixelSprite from "@/components/pixel/PixelSprite";
 
-// 44x18 crisp pixel-art Wedding Mandap Pavilion with pillars, toran garlands & bride/groom
+// 48x20 crisp pixel-art Rose-Covered Sandstone Mandap Archway (inspired by public/inspo)
 const MANDAP_GRID = [
-  "............................................",
-  "..GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG..",
-  ".GTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTG.",
-  ".GRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRG.",
-  ".GM..MM..MM..MM..MM..MM..MM..MM..MM..MM..MG.",
-  "..G..GG..............................GG..G..",
-  "..G..GR..............................RG..G..",
-  "..G..GG..............................GG..G..",
-  "..G..GR.......OOO..........OOO.......RG..G..",
-  "..G..GG......OIII..........RRRO......GG..G..",
-  "..G..GR.....OISSS..........SSRO......RG..G..",
-  "..G..GG......OIIIO........ORRRO......GG..G..",
-  "..G..GR......OIIIO........ORVRO......RG..G..",
-  "..G..GG......OIGIO........ORVRO......GG..G..",
-  "..G..GR......OIIIO........ORRRO......RG..G..",
-  ".GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG.",
-  ".BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB.",
-  "............................................",
+  ".............OOOOOO........OOOOOO...............",
+  "...........OORRPRRROO....OORRPRRROO.............",
+  ".........OOLMRRRRRRMLOOOOOLMRRRRRRMLOO..........",
+  "........OLHMRPRRRRPMLHHHHLMPRRRRRPRMHLO.........",
+  ".......OLMMSSSSSSSSSSLLLLSSSSSSSSSSMMLO.........",
+  "......OSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSO........",
+  ".....OSSDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDSSO.......",
+  ".....OSSDOOOOOOOOOOOOOOOOOOOOOOOOOOOODSSO.......",
+  ".....OSSDO.....GGGGGGGGGGGGGGGG.....ODSSO.......",
+  "....OLSSDO....GTTTTTTTTTTTTTTTTG....ODSSLO......",
+  "....OLSSDO....GRRR..OOOO..OOOO.G....ODSSLO......",
+  "....OLSSDO....GR...OIIIHO.ORRRO.....ODSSLO......",
+  "....OMSSDO....G....OISSSO.OSSRO.....ODSSMO......",
+  "....ORPSDO.........OIIIIO.ORVRO.....ODSSRO......",
+  "....OMSSDO.........OIGIIO.ORVRO.....ODSSMO......",
+  "....OSSSDO.........OII..O.ORRRO.....ODSSSO......",
+  "...OSSSSSDDDDDDDDDDDDDDDDDDDDDDDDDDDDSSSSSO.....",
+  "..OSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSO....",
+  "..ODDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDO....",
+  "................................................",
 ];
 
 const MANDAP_PALETTE: Record<string, string> = {
-  G: "#f4c95d", // Gold canopy/pillars
-  T: "#ff8a4c", // Marigold toran
-  R: "#c22f58", // Crimson velvet drapes & lehenga
-  M: "#ffe08a", // Glowing marigold / fairy lights
-  O: "#140c22", // Pixel outline
-  I: "#f4f1de", // Groom ivory sherwani
-  S: "#e0ac7e", // Skin tone
-  V: "#ffd166", // Bride gold veil trim
-  B: "#6e3d28", // Carved wooden platform
+  O: "#241a26", // Deep ink outline
+  S: "#edd19b", // Sunlit sandstone arch
+  D: "#b59467", // Shaded stone
+  L: "#5c9542", // Lush vine leaves
+  H: "#93c757", // Sunlit leaf tips
+  M: "#3f6e37", // Deep moss foliage
+  R: "#d42d49", // Crimson roses & bride lehenga
+  P: "#ff6b86", // Coral rose highlights
+  G: "#f5c852", // Gold mandap trim
+  T: "#ef8e38", // Marigold toran
+  I: "#f6e8c8", // Groom ivory sherwani
+  V: "#ffe89e", // Bride gold dupatta
 };
 
 export default function MandapStageSprite() {
   return (
-    <section className="mandap-stage" aria-label="Wedding stage and mandap">
+    <section className="mandap-stage" aria-label="Rose Archway Mandap Stage">
       <div className="mandap-stage__glow" aria-hidden="true" />
       <div className="mandap-stage__lights" aria-hidden="true">
         {Array.from({ length: 14 }, (_, index) => (
@@ -49,16 +54,14 @@ export default function MandapStageSprite() {
           />
         ))}
       </div>
-      <div className="mandap-stage__art">
-        <PixelSprite
-          grid={MANDAP_GRID}
-          palette={MANDAP_PALETTE}
-          width={396}
-          height={162}
-          className="mandap-stage__svg"
-        />
-      </div>
-      <p className="mandap-stage__label">ROYAL MANDAP · STAGE VIEW NORTH</p>
+      <PixelSprite
+        grid={MANDAP_GRID}
+        palette={MANDAP_PALETTE}
+        width={432}
+        height={180}
+        className="mandap-stage__svg"
+      />
+      <p className="mandap-stage__label">ROSE ARCHWAY MANDAP · STAGE NORTH</p>
     </section>
   );
 }

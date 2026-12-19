@@ -7,7 +7,7 @@ import type {
 } from "./types";
 
 const TOTAL_GUESTS = 400;
-const TABLE_COUNT = 40;
+const TABLE_COUNT = 42;
 const FAMILY_COUNT = 60;
 const WHEELCHAIR_COUNT = 8;
 const FEUD_PAIR_COUNT = 6;
@@ -30,7 +30,7 @@ const SURNAMES = [
   "Chauhan", "Rathore", "Mishra", "Tiwari", "Pandey", "Bansal",
 ];
 
-const TABLE_CAPACITY_PATTERN = [10, 12, 9, 11, 10, 12, 8, 11];
+const TABLE_CAPACITY_PATTERN = [10, 10, 10, 10, 10, 10, 9, 10];
 
 function mulberry32(seed: number): () => number {
   let state = seed >>> 0;

@@ -37,7 +37,7 @@ export default function ControlBar({
 
   return (
     <section
-      className="pixel-frame control-bar"
+      className="rpg-board control-bar"
       aria-label="Seating Solver Controls"
     >
       <div className="control-bar__row">
@@ -115,7 +115,7 @@ export default function ControlBar({
       {result ? (
         <div className="control-bar__telemetry">
           <div className="occupancy-bar">
-            <span className="pixel-label text-[10px] text-[#ffe594] whitespace-nowrap">
+            <span className="pixel-label text-[10px] text-[#3d2204] font-bold whitespace-nowrap">
               SEATED {seated}/{totalGuests} ({occupancyPct}%)
             </span>
             <div className="occupancy-bar__track" aria-hidden="true">
@@ -130,14 +130,14 @@ export default function ControlBar({
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 text-[11px]">
+          <div className="flex flex-wrap items-center gap-3 text-[11px] text-[#2c1d18]">
             <span>
               Hard:{" "}
               <strong
                 className={
                   result.stats.hardConflictCount === 0
-                    ? "text-[#63e6a0]"
-                    : "text-[#ff5c8a]"
+                    ? "text-[#1e6b35]"
+                    : "text-[#b81632]"
                 }
               >
                 {result.stats.hardConflictCount}
@@ -145,17 +145,17 @@ export default function ControlBar({
             </span>
             <span>
               Soft:{" "}
-              <strong className="text-[#ffe594]">
+              <strong className="text-[#8a4c09]">
                 {result.stats.softConflictCount}
               </strong>
             </span>
             <span>
               Moved:{" "}
-              <strong className="text-[#84e6ff]">
+              <strong className="text-[#196566]">
                 {result.movedGuestIds.length}
               </strong>
             </span>
-            <span className="text-[#8a97c2]">
+            <span className="text-[#6a4e3d]">
               {result.stats.iterations} iter · {result.stats.durationMs} ms
             </span>
           </div>

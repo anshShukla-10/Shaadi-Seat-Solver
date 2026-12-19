@@ -48,33 +48,36 @@ export default function TableCard({
       }`}
       onClick={() => onSelect(table.id)}
       className={[
-        "table-card",
-        `table-card--${table.zone}`,
-        selected ? "table-card--selected" : "",
-        dimmed ? "table-card--dimmed" : "",
-        hardCount > 0 ? "table-card--conflict" : "",
+        "table-node",
+        `table-node--${table.zone}`,
+        selected ? "table-node--selected" : "",
+        dimmed ? "table-node--dimmed" : "",
       ]
         .filter(Boolean)
         .join(" ")}
     >
-      <div className="table-card__head">
-        <span className="table-card__id">{table.id}</span>
-        <span
-          className={`table-card__cap ${overCapacity ? "table-card__cap--over" : ""}`}
-        >
-          {guests.length}/{table.capacity}
+      {hardCount > 0 ? (
+        <span className="table-node__quest-ping" aria-hidden="true">
+          ! {hardCount}
         </span>
-      </div>
+      ) : null}
 
-      <div className="table-card__ring">
-        <div className="table-card__cloth" aria-hidden="true">
-          {table.zone === "warm" ? <BrazierSprite size="sm" /> : null}
-          {table.zone === "draught" ? (
-            <PixelIcon name="snowflake" size={11} className="text-[#84e6ff]" />
-          ) : null}
-          {table.zone === "neutral" ? (
-            <PixelIcon name="sparkle" size={10} className="text-[#c8b8ff]" />
-          ) : null}
+      <div className="table-node__ring">
+        <div className="table-node__cloth" aria-hidden="true">
+          <span className="table-node__runner" />
+          <span className="table-node__petal table-node__petal--a" />
+          <span className="table-node__petal table-node__petal--b" />
+          <span className="table-node__dish table-node__dish--a" />
+          <span className="table-node__dish table-node__dish--b" />
+          <div className="table-node__centerpiece">
+            {table.zone === "warm" ? <BrazierSprite size="sm" /> : null}
+            {table.zone === "draught" ? (
+              <PixelIcon name="snowflake" size={11} className="text-[#1d5d5e]" />
+            ) : null}
+            {table.zone === "neutral" ? (
+              <PixelIcon name="sparkle" size={10} className="text-[#d42d49]" />
+            ) : null}
+          </div>
         </div>
 
         {Array.from({ length: seatCount }, (_, index) => {
@@ -88,7 +91,7 @@ export default function TableCard({
           return (
             <div
               key={guest?.id ?? `seat-${table.id}-${index}`}
-              className="table-card__seat"
+              className="table-node__seat"
               style={style}
             >
               {guest ? (
@@ -101,46 +104,37 @@ export default function TableCard({
                   size={spriteSize}
                 />
               ) : (
-                <span className="table-card__empty-seat" aria-hidden="true" />
+                <span className="table-node__empty-chair" aria-hidden="true" />
               )}
             </div>
           );
         })}
       </div>
 
-      <div className="table-card__tags">
-        <span className="table-tag">
-          <PixelIcon
-            name={
-              table.zone === "warm"
-                ? "flame"
-                : table.zone === "draught"
-                  ? "door"
-                  : "snowflake"
-            }
-            size={9}
-          />
-          {table.zone.toUpperCase()}
+      <span
+        className={`table-node__signpost ${overCapacity ? "table-node__signpost--over" : ""}`}
+      >
+        <strong>{table.id}</strong>
+        <span>
+          {guests.length}/{table.capacity}
         </span>
         {table.wheelchairAccessible ? (
-          <span className="table-tag table-tag--ramp">
-            <PixelIcon name="wheelchair" size={9} />
-            RAMP
-          </span>
+          <PixelIcon
+            name="wheelchair"
+            size={9}
+            className="text-[#1e4b27]"
+            title="Wheelchair ramp"
+          />
         ) : null}
         {table.stageView ? (
-          <span className="table-tag table-tag--stage">
-            <PixelIcon name="eye" size={9} />
-            STAGE
-          </span>
+          <PixelIcon
+            name="eye"
+            size={9}
+            className="text-[#d42d49]"
+            title="Stage view"
+          />
         ) : null}
-        {hardCount > 0 ? (
-          <span className="table-tag table-tag--alert">
-            <PixelIcon name="warning" size={9} />
-            {hardCount}
-          </span>
-        ) : null}
-      </div>
+      </span>
     </button>
   );
 }

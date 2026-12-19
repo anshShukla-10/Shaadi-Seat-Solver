@@ -18,8 +18,8 @@ const TABS: Array<{
   label: string;
   icon: PixelIconName;
 }> = [
-  { id: "map", label: "Tent Map", icon: "map" },
-  { id: "guests", label: "Guest Roster", icon: "users" },
+  { id: "map", label: "Courtyard Map", icon: "map" },
+  { id: "guests", label: "Guest Book", icon: "users" },
   { id: "rules", label: "Rules & Backend", icon: "server" },
 ];
 
@@ -80,11 +80,8 @@ export default function WorkspaceTabs({
         })}
       </div>
 
-      <p
-        className="m-0 text-[11px] text-[#9aa8d4] flex items-center gap-1.5"
-        aria-live="polite"
-      >
-        <PixelIcon name="activity" size={12} className="text-[#f4c95d]" />
+      <p className="status-banner-pill m-0" aria-live="polite">
+        <PixelIcon name="activity" size={12} className="text-[#d42d49]" />
         <span>{statusMessage}</span>
       </p>
     </div>

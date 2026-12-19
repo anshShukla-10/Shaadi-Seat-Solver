@@ -8,7 +8,7 @@ import type {
 
 /**
  * Transport-agnostic seating solver & persistence contract.
- * Swap or extend implementations in src/lib/api/ when wiring the Go + AWS backend.
+ * Swap or extend implementations in src/lib/api/ when wiring the Python + AWS backend.
  */
 export interface SeatingProvider {
   readonly mode: EngineMode;

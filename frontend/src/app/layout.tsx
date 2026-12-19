@@ -23,7 +23,7 @@ const bodyMono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   title: "Shaadi Seating Solver — Sharma-Verma Winter Wedding",
   description:
-    "Pixel-art constraint-aware seating planner for 400 guests across 40 winter tent tables.",
+    "Pixel-art constraint-aware seating planner for 400 guests across 42 garden tables.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
